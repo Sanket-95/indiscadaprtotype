@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prototype Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+    }
+    /* Left side (Login Panel) */
+    .left {
+      width: 40%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #eef3f8;
+    }
+    /* Right side (Banner) */
+    .right {
+      width: 60%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: white;
+    }
+    .banner-box {
+      width: 85%;
+      height: 85%;
+      background: #d9d9d9;
+      border: 2px dashed #aaa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+      font-weight: bold;
+      color: #444;
+      border-radius: 15px;
+      text-align: center;
+    }
+    /* Login / Company Box */
+    .login-box, .company-box {
+      text-align: center;
+      background: white;
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.2);
+      min-width: 400px;
+      min-height: 400px;
+    }
+    .login-box h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+    input {
+      display: block;
+      margin: 15px auto;
+      padding: 15px;
+      width: 85%;
+      font-size: 18px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      padding: 12px 25px;
+      margin: 15px;
+      cursor: pointer;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 8px;
+      font-size: 18px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    /* Google Login Button */
+    .google-btn {
+      background: #db4437;
+      position: relative;
+    }
+    .google-btn:hover {
+      background: #b6352c;
+    }
+    /* Tooltip */
+    .google-btn[data-tooltip]:hover:after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 6px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Left side -->
+  <div class="left">
+    <div class="login-box" id="loginBox">
+      <h2>Login</h2>
+      <input type="text" id="username" placeholder="Username" oninput="autoLogin()">
+      <input type="password" id="password" placeholder="Password" oninput="autoLogin()">
+      <p id="error" style="color:red;"></p>
+      <!-- Dummy Google Login -->
+      <button class="google-btn" data-tooltip="Login with Protovec account to access all companies"
+              onclick="googleLogin()">Login with Google</button>
+    </div>
+    <div class="company-box" id="companyBox" style="display:none;">
+      <h2>Select Company</h2>
+      <div id="companyList"></div>
+    </div>
+  </div>
+
+  <!-- Right side -->
+  <div class="right">
+    <div class="banner-box">This is Banner Section</div>
+  </div>
+
+  <script>
+    const users = {
+      "shrivinayak": ["SVP", "SEPL"],
+      "starfastner": ["Star Fastner"],
+      "metaforge": ["Metaforge"],
+      "metprotect": ["Metprotect"]
+    };
+
+    // Normal login auto check
+    function autoLogin() {
+      let user = document.getElementById("username").value.trim().toLowerCase();
+      let pass = document.getElementById("password").value.trim().toLowerCase();
+      let error = document.getElementById("error");
+
+      if (users[user] && user === pass && user !== "") {
+        showCompanies(users[user]); // show only that user's companies
+      } else {
+        error.textContent = "";
+      }
+    }
+
+    // Google Admin login
+    function googleLogin() {
+      let allCompanies = [];
+      Object.values(users).forEach(list => {
+        allCompanies = allCompanies.concat(list);
+      });
+      showCompanies(allCompanies); // show all companies
+    }
+
+    // Helper to show companies
+    function showCompanies(companyArray) {
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("companyBox").style.display = "block";
+      let companyList = document.getElementById("companyList");
+      companyList.innerHTML = "";
+      companyArray.forEach(company => {
+        let btn = document.createElement("button");
+        btn.textContent = company;
+        btn.onclick = () => window.location.href = company.toLowerCase() + ".html";
+        companyList.appendChild(btn);
+      });
+    }
+  </script>
+</body>
+</html>
